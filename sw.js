@@ -1,6 +1,6 @@
 /* Service worker appBK sw (khusus siswa) — cache cadangan agar aplikasi tetap terbuka saat sinyal lemah.
    Cache dipisah per aplikasi (nama cache berbeda) sehingga dua aplikasi bisa dipasang bersamaan. */
-var CACHE="bk-sw-v1-5-121";
+var CACHE="bk-sw-v1-5-129";
 self.addEventListener("install",function(e){self.skipWaiting()});
 self.addEventListener("activate",function(e){
   e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("bk-sw-")===0&&k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
